@@ -8,6 +8,7 @@
     <title>AI Disease Predictor - Smart Health Assistant</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -22,6 +23,7 @@
             }
         }
     </script>
+    <!-- Chatbot widget moved to end of body for correct DOM access -->
     <style>
         @keyframes fadeIn {
             from { opacity: 0; }
@@ -164,19 +166,14 @@
             <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full mb-4">
                 <i class="fas fa-user-md text-white text-3xl"></i>
             </div>
-            <h1 class="text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+            <h1 class="text-5xl font-bold gradient-text mb-4">
                 AI Disease Predictor
             </h1>
             <p class="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
                 Advanced AI-powered health assessment tool. Select your symptoms to get instant predictions and recommendations.
             </p>
             <!-- Powered by Credit -->
-            <div class="mt-6 flex items-center justify-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
-                <i class="fas fa-code text-blue-500"></i>
-                <span>Powered by</span>
-                <span class="font-semibold text-blue-600 dark:text-blue-400">Rakesh Raushan</span>
-                <i class="fas fa-heart text-red-500 animate-pulse"></i>
-            </div>
+            
         </div>
 
         <!-- Main Content -->
@@ -195,10 +192,7 @@
                                class="w-full p-4 pr-12 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-4 focus:ring-blue-200 dark:focus:ring-blue-800 focus:border-blue-500 dark:focus:border-blue-400 text-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400">
                         <i class="fas fa-search absolute right-4 top-5 text-gray-400 dark:text-gray-500"></i>
                     </div>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
-                        <i class="fas fa-lightbulb text-yellow-500 dark:text-yellow-400 mr-1"></i>
-                        Tip: Use the search to quickly find symptoms or browse by category below
-                    </p>
+                    
                 </div>
 
                 <!-- Selected Symptoms Counter -->
@@ -209,9 +203,14 @@
                             <span class="font-semibold text-blue-800 dark:text-blue-300">Selected Symptoms: </span>
                             <span id="selected-count" class="font-bold text-blue-600 dark:text-blue-400 ml-1">0</span>
                         </div>
-                        <button type="button" id="clear-all" class="text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 font-medium text-sm">
+                        <button 
+                            type="button" 
+                            id="clear-all" 
+                            class="bg-green-500 hover:bg-green-800 text-white font-medium text-sm px-3 py-1 rounded-md transition-colors duration-200"
+                        >
                             <i class="fas fa-times mr-1"></i>Clear All
                         </button>
+
                     </div>
                     <div id="selected-symptoms-list" class="mt-2 flex flex-wrap gap-2"></div>
                 </div>
@@ -224,10 +223,7 @@
                     <!-- Submit Button - Prominently placed after symptom selection -->
                     <div class="text-center mb-8 pt-6 border-t border-gray-200 dark:border-gray-600">
                         <div class="mb-4" id="submit-instruction">
-                            <p class="text-gray-600 dark:text-gray-300 mb-4">
-                                <i class="fas fa-info-circle text-blue-500 dark:text-blue-400 mr-2"></i>
-                                <span id="instruction-text">Select symptoms above, then click the button below to get your health assessment</span>
-                            </p>
+                            
                         </div>
                         <button type="button" id="predict-btn" onclick="handlePredictionClick()" 
                                 class="bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold py-5 px-16 rounded-2xl hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 transform hover:scale-105 transition-all duration-200 text-xl shadow-xl disabled:opacity-50 disabled:cursor-not-allowed min-w-64">
@@ -235,10 +231,7 @@
                             <span id="btn-text">Predict Disease</span>
                             <i class="fas fa-spinner fa-spin ml-3 hidden" id="loading-spinner"></i>
                         </button>
-                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
-                            <i class="fas fa-shield-alt text-green-500 dark:text-green-400 mr-1"></i>
-                            Your data is processed securely and not stored
-                        </p>
+                        
                     </div>
                 </form>
             </div>
@@ -257,7 +250,7 @@
                     <div class="flex items-center">
                         <i class="fas fa-exclamation-triangle text-red-500 text-2xl mr-4 animate-pulse-slow"></i>
                         <div>
-                            <h3 class="text-red-800 font-bold text-lg">⚠️ MEDICAL EMERGENCY ALERT</h3>
+                            <h3 class="text-red-800 font-bold text-lg"> MEDICAL EMERGENCY ALERT</h3>
                             <p class="text-red-700 mt-1">Your symptoms may indicate a serious medical condition. Please seek immediate medical attention or call emergency services.</p>
                             <div class="mt-3">
                                 <a href="tel:911" class="inline-flex items-center bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 mr-3">
@@ -335,6 +328,11 @@
                         <button onclick="printReport()" class="flex items-center bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700">
                             <i class="fas fa-print mr-2"></i>Print Report
                         </button>
+                        <!-- Actual Gemini Chat Button -->
+                        <button onclick="openGeminiChat()" class="block w-full bg-purple-600 text-white px-4 py-2 rounded-md mt-2 hover:bg-purple-700">
+                                Gemini Chat (AI Mode)
+                        </button>
+
                         <button onclick="shareResults()" class="flex items-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
                             <i class="fas fa-share mr-2"></i>Share
                         </button>
@@ -417,6 +415,43 @@
             updateSubmitButton(); // Initialize button state
         });
 
+
+        function sendGeminiMessage() {
+        const chatBox = document.getElementById("geminiChatMessages");
+        const userInput = document.getElementById("geminiUserInput").value.trim();
+
+        if (!userInput) return;
+
+    // Show user message
+        chatBox.innerHTML += `<div class="text-right mb-2">
+                            <span class="bg-purple-200 px-3 py-2 rounded-lg inline-block">${userInput}</span>
+                          </div>`;
+
+        document.getElementById("geminiUserInput").value = "";
+
+    // Call actual Gemini backend
+        fetch('/chat2', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: userInput })
+    })
+    .then(res => res.json())
+    .then(data => {
+        chatBox.innerHTML += `<div class="text-left mb-2">
+                                <span class="bg-gray-200 px-3 py-2 rounded-lg inline-block">
+                                    ${data.reply}
+                                </span>
+                              </div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    })
+    .catch(() => {
+        chatBox.innerHTML += `<div class="text-left mb-2 text-red-600">
+                                Error contacting Gemini API
+                              </div>`;
+    });
+}
+
+
         // Dark Mode Functionality
         function initializeDarkMode() {
             const themeToggle = document.getElementById('theme-toggle');
@@ -479,6 +514,15 @@
             categorizeSymptoms();
             renderSymptomCategories();
         }
+
+        function openGeminiChat() {
+    document.getElementById("geminiChatModal").classList.remove("hidden");
+}
+
+function closeGeminiChat() {
+    document.getElementById("geminiChatModal").classList.add("hidden");
+}
+
 
         function categorizeSymptoms() {
             // Assign symptoms to categories
@@ -867,6 +911,125 @@
             handleSearch({ target: { value: '' } });
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+    </script>
+    <!-- Gemini Chat Modal (hidden by default). Added so openGeminiChat() can find the element -->
+    <div id="geminiChatModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-11/12 max-w-2xl">
+            <div class="flex justify-between items-center p-4 border-b dark:border-gray-700">
+                <h3 class="text-lg font-semibold">Gemini Chat</h3>
+                <button onclick="closeGeminiChat()" class="text-gray-600 hover:text-gray-800 px-2 py-1 rounded">Close</button>
+            </div>
+            <div id="geminiChatMessages" class="p-4 h-64 overflow-y-auto bg-gray-50 dark:bg-gray-900"></div>
+            <div class="p-4 border-t dark:border-gray-700 flex gap-2">
+                <input id="geminiUserInput" class="flex-1 p-2 rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-700" placeholder="Type a message...">
+                <button onclick="sendGeminiMessage()" class="bg-purple-600 text-white px-4 py-2 rounded-md">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot widget (moved here to ensure DOM elements are available) -->
+    <div id="chat-widget" class="fixed right-6 bottom-6 z-50">
+        <div id="chat-window" class="hidden w-80 max-w-full bg-white dark:bg-gray-800 shadow-2xl rounded-2xl overflow-hidden flex flex-col card-hover">
+            <div class="px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-comments text-lg"></i>
+                    <span class="font-semibold">Health Assistant</span>
+                    <!-- Display active chatbot model (passed from Flask) -->
+                    <span class="ml-2 inline-block text-xs model-badge" title="Chatbot model">Model: {{ chat_model }}</span>
+                </div>
+                <button id="chat-close" class="text-white opacity-90 hover:opacity-100"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="chat-messages" class="p-3 h-64 overflow-y-auto bg-gray-50 dark:bg-gray-900"></div>
+            <div class="p-3 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+                <div class="flex gap-2">
+                    <input id="chat-input" type="text" placeholder="Ask me about symptoms or conditions..." class="flex-1 p-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-700 text-sm">
+                    <button id="chat-send" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-3 py-2 rounded-lg text-sm card-hover">Send</button>
+                </div>
+            </div>
+        </div>
+        <button id="chat-toggle" title="Open chat" class="w-14 h-14 rounded-full bg-blue-600 text-white shadow-lg flex items-center justify-center hover:scale-105 transition-transform">
+            <i class="fas fa-comment-alt"></i>
+        </button>
+    </div>
+
+    <script>
+        // Chat widget logic
+        (function(){
+            const chatToggle = document.getElementById('chat-toggle');
+            const chatWindow = document.getElementById('chat-window');
+            const chatClose = document.getElementById('chat-close');
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const chatSend = document.getElementById('chat-send');
+
+            function escapeHtml(unsafe) {
+                return unsafe
+                     .replace(/&/g, "&amp;")
+                     .replace(/</g, "&lt;")
+                     .replace(/>/g, "&gt;")
+                     .replace(/\"/g, "&quot;")
+                     .replace(/'/g, "&#039;");
+            }
+
+            function appendMessage(text, from){
+                from = from || 'bot';
+                const wrap = document.createElement('div');
+                wrap.className = from === 'bot' ? 'mb-3 text-sm flex' : 'mb-3 text-sm flex justify-end';
+                if(from === 'bot'){
+                    wrap.innerHTML = `<div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-2 rounded-lg shadow-sm max-w-full">${escapeHtml(text)}</div>`;
+                } else {
+                    wrap.innerHTML = `<div class="bg-blue-600 text-white p-2 rounded-lg shadow-sm max-w-full">${escapeHtml(text)}</div>`;
+                }
+                chatMessages.appendChild(wrap);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            chatToggle.addEventListener('click', () => {
+                chatWindow.classList.toggle('hidden');
+                if(!chatWindow.classList.contains('hidden')){
+                    // Greet user
+                    setTimeout(()=> appendMessage('Hello! I can answer basic health questions, suggest precautions, or you can select symptoms to run a prediction.'), 300);
+                    chatInput.focus();
+                }
+            });
+
+            chatClose.addEventListener('click', () => {
+                chatWindow.classList.add('hidden');
+            });
+
+            function sendChat(){
+                const text = chatInput.value.trim();
+                if(!text) return;
+                appendMessage(text, 'user');
+                chatInput.value = '';
+
+                // Send to backend
+                fetch('/chat2', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if(data && data.reply){
+                        appendMessage(String(data.reply), 'bot');
+                    } else if(data && data.error){
+                        appendMessage('Error: ' + data.error, 'bot');
+                    } else {
+                        appendMessage('Sorry, I could not process that right now.', 'bot');
+                    }
+                })
+                .catch(err => {
+                    console.error('Chat error', err);
+                    appendMessage('Sorry, there was an error contacting the assistant.', 'bot');
+                });
+            }
+
+            chatSend.addEventListener('click', sendChat);
+            chatInput.addEventListener('keydown', (e) => {
+                if(e.key === 'Enter') sendChat();
+            });
+        })();
     </script>
 </body>
 </html>

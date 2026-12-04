@@ -86,3 +86,53 @@
 @media (prefers-color-scheme: dark) {
     /* Dark mode styles can be added here */
 }
+
+/* UI enhancements for chatbot and main actions */
+.model-badge {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.card-hover { /* subtle elevation */
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(2,6,23,0.12);
+}
+
+/* Make main CTA more prominent */
+#predict-btn {
+    box-shadow: 0 10px 30px rgba(59,130,246,0.18);
+}
+
+/* Chat messages styling */
+#chat-messages .bot {
+    background: #f3f4f6;
+}
+#chat-messages .user {
+    background: linear-gradient(90deg, #2563eb, #8b5cf6);
+    color: white;
+}
+
+/* Model badge responsive sizing */
+@media (max-width: 640px) {
+    .model-badge { font-size: 11px; padding: 0.2rem 0.4rem; }
+}
+
+/* Better focus styles for accessibility */
+button:focus, input:focus, .card-hover:focus {
+    outline: 3px solid rgba(59,130,246,0.15);
+    outline-offset: 2px;
+}
+
+/* Small utility to visually emphasize results */
+.result-highlight {
+    border-left: 4px solid #10b981;
+    padding-left: 0.75rem;
+}

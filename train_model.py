@@ -6,8 +6,6 @@ import pickle
 
 print("Starting the training process...")
 
-# --- Step 1: Load Your Data ---
-# We tell pandas to read your CSV files.
 try:
     train_df = pd.read_csv('Training.csv')
     test_df = pd.read_csv('Testing.csv')
